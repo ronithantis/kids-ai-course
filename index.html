@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדברים עם בינה מלאכותית | קורס AI לילדים</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --primary-green: #00a86b;
+            --dark-bg: #0a1f3b;
+            --light-bg: #f5f9fc;
+            --text-dark: #1a2e4a;
+            --text-light: #6b7c93;
+            --accent-teal: #00d4d4;
+            --robot-dark: #003d82;
+        }
+
+        html, body {
+            font-family: 'Rubik', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            padding: 4rem 2rem 3rem;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.05) 0%, rgba(0, 168, 107, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 212, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .hero-text h1 span {
+            color: var(--primary-green);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-bg);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-image svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--dark-bg);
+            color: white;
+            padding: 4rem 2rem;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent-teal);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        .about-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .about-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-teal);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-bg);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .about-item p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* Syllabus Section */
+        .syllabus {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .syllabus h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .syllabus-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-right: 4px solid var(--primary-blue);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-right-color: var(--primary-green);
+        }
+
+        .lesson-number {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .lesson-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            padding-left: 40px;
+        }
+
+        .lesson-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .extra-content-card {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.08), rgba(0, 168, 107, 0.08));
+            border-right-color: var(--primary-green);
+            grid-column: span 3;
+        }
+
+        .extra-content-card h3 {
+            color: var(--primary-green);
+            padding-left: 0;
+        }
+
+        /* Form Section */
+        .inquiry-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .inquiry-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .inquiry-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .inquiry-section .inquiry-container > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e8f0;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-submit {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            font-family: inherit;
+        }
+
+        .form-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 102, 204, 0.3);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .syllabus-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .extra-content-card {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .syllabus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .extra-content-card {
+                grid-column: span 1;
+            }
+
+            .about-list {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero::before {
+                width: 300px;
+                height: 300px;
+                right: -15%;
+            }
+        }
+
+        /* Form Success Message */
+        .form-message {
+            display: none;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .form-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">💡 מדברים עם AI</div>
+        <ul>
+            <li><a href="#about">על הקורס</a></li>
+            <li><a href="#syllabus">תכנית הלימודים</a></li>
+            <li><a href="#inquiry">צרו קשר</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>מדברים עם <span>בינה מלאכותית</span></h1>
+                <p style="font-weight: 600; color: var(--text-dark);">קורס חווייתי עם אוריינטציה של שפה | לכיתות ה'-ז'</p>
+                <p>
+                    הילדים כבר חיים בעולם המשולב בינה מלאכותית. אנחנו מלמדים אותם להשתמש בה נכון, בצורה חכמה ובטוחה.
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior: 'smooth'})">
+                        בקשה לפרטים נוספים
+                    </button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('syllabus').scrollIntoView({behavior: 'smooth'})">
+                        לסילבוס המלא
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <svg viewBox="0 0 300 300" width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="150" cy="120" r="70" fill="#0066cc" opacity="0.1"/>
+                    <rect x="100" y="70" width="100" height="100" rx="15" fill="#003d82"/>
+                    <rect x="110" y="80" width="80" height="80" rx="10" fill="#0066cc"/>
+                    <circle cx="125" cy="110" r="10" fill="#00d4d4"/>
+                    <circle cx="175" cy="110" r="10" fill="#00d4d4"/>
+                    <circle cx="125" cy="110" r="6" fill="#003d82"/>
+                    <circle cx="175" cy="110" r="6" fill="#003d82"/>
+                    <path d="M 130 140 Q 150 155 170 140" stroke="#00d4d4" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <line x1="150" y1="70" x2="150" y2="40" stroke="#00a86b" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="150" cy="35" r="5" fill="#00a86b"/>
+                    <rect x="50" y="160" width="50" height="15" rx="8" fill="#0066cc"/>
+                    <rect x="200" y="160" width="50" height="15" rx="8" fill="#0066cc"/>
+                    <rect x="110" y="170" width="80" height="60" rx="10" fill="#0066cc"/>
+                    <rect x="125" y="175" width="50" height="50" rx="5" fill="#00a86b" opacity="0.3"/>
+                    <rect x="120" y="230" width="15" height="40" rx="8" fill="#0066cc"/>
+                    <rect x="165" y="230" width="15" height="40" rx="8" fill="#0066cc"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>15 שיעורים</h3>
+                <p>חווייתיים ויצירתיים</p>
+            </div>
+            <div class="stat-item">
+                <h3>100% התנסותי</h3>
+                <p>שימוש בכלים ייעודיים וסגורים + התנסות בכלים פתוחים</p>
+            </div>
+            <div class="stat-item">
+                <h3>כיתות ה'-ז'</h3>
+                <p>מותאם לכל גיל בחטיבה</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>למה הקורס הזה?</h2>
+            <p>
+                הילדים כבר חיים בעולם המשולב בינה מלאכותית. היא נמצאת בטלפונים, במשחקים, ביוטיוב, בחיפושים ובאפליקציות שהם משתמשים בהן כל יום. אבל כשמדובר בילדים — חשוב ללמד אותם להשתמש בזה נכון.
+            </p>
+            <p>
+                בדיוק בשביל זה בנינו קורס חווייתי שמכניס ילדים לעולם ה־AI בצורה פשוטה, חכמה ומהנה, תוך התנסות וגילוי. הקורס מלמד משהו הרבה יותר חשוב מטכנולוגיה: את <strong style="color: var(--accent-teal)">שפת ה-AI</strong> — לחשוב, לדייק, לשאול שאלות טובות ולהוביל את הכלי במקום שהכלי יוביל אותנו.
+            </p>
+
+            <div class="about-list">
+                <div class="about-item">
+                    <div class="about-icon">✓</div>
+                    <p><strong>לנסח פרומפט נכון</strong> — לכתוב בקשות מדויקות ואפקטיביות</p>
+                </div>
+                <div class="about-item">
+                    <div class="about-icon">✓</div>
+                    <p><strong>ליצור תכנים ורעיונות</strong> — סיפורים, תמונות, אינפוגרפיקה ועוד</p>
+                </div>
+                <div class="about-item">
+                    <div class="about-icon">✓</div>
+                    <p><strong>לשפר חיבורים וטקסטים</strong> — שימוש ב-AI ככלי עזר ללמידה</p>
+                </div>
+                <div class="about-item">
+                    <div class="about-icon">✓</div>
+                    <p><strong>לחשוב בצורה ביקורתית</strong> — לבדוק מידע ולא להאמין לכל דבר אוטומטית</p>
+                </div>
+                <div class="about-item">
+                    <div class="about-icon">✓</div>
+                    <p><strong>לעבוד נכון ובטוח</strong> — מודעות לפרטיות וגבולות בעולם הדיגיטלי</p>
+                </div>
+                <div class="about-item">
+                    <div class="about-icon">✓</div>
+                    <p><strong>יתרון אמיתי לעתיד</strong> — מי שיידע לעבוד נכון עם AI ייהנה מיתרון בכל תחום</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Syllabus Section -->
+    <section class="syllabus" id="syllabus">
+        <h2>תכנית הלימודים</h2>
+        <p class="syllabus-subtitle">15 שיעורים בנויים בהדרגה — מהיסודות ועד יצירה עצמאית</p>
+        <div class="syllabus-grid">
+            <div class="lesson-card">
+                <div class="lesson-number">1</div>
+                <h3>איך מדברים עם ה-AI?</h3>
+                <p>פתיחה לעולם הבינה המלאכותית. איך לגרום ל-AI להבין אותך ולתת תשובות שימושיות.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">2</div>
+                <h3>המחשב לא קורא מחשבות</h3>
+                <p>למה הניסוח שלנו קריטי. הבנת ההבדל בין מה שאנחנו חושבים למה שהמכונה מקבלת.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">3</div>
+                <h3>נוסחת הזהב לפרומפט מנצח</h3>
+                <p>הנוסחה: מה + למי + איך + כמה. הכלי שילווה את התלמידים לאורך כל הקורס.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">4</div>
+                <h3>כלכלת ה-AI וניהול משאבים</h3>
+                <p>הבנת המשאבים שמאחורי הכלים, ניהול חכם של זמן וקרדיטים.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">5</div>
+                <h3>יוצרים סיפורים עם AI</h3>
+                <p>התנסות במחולל סיפורים ומתן משוב על הפרומפט. שילוב בין יצירה לדיוק בניסוח.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">6</div>
+                <h3>משפרים תוצרים כמו מקצוענים</h3>
+                <p>שימוש ב-AI לשיפור חיבורים, סיכומים וטקסטים בסוגות שונות.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">7</div>
+                <h3>יוצרים אינפוגרפיקה חכמה</h3>
+                <p>הצגת מידע באופן ויזואלי וברור. שילוב בין טקסט לעיצוב באמצעות AI.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">8</div>
+                <h3>AI כמורה פרטי</h3>
+                <p>איך להפוך את ה-AI לעוזר למידה אישי. שאלות, הסברים ותרגול לפי הקצב שלך.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">9</div>
+                <h3>AI כמנוע רעיונות</h3>
+                <p>שימוש בבינה מלאכותית לסיעור מוחות, רעיונות יצירתיים ופתרון בעיות.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">10</div>
+                <h3>האם AI תמיד צודק?</h3>
+                <p>זיהוי הזיות, מידע שגוי וטעויות. בניית חשיבה ביקורתית מול תוצרי ה-AI.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">11</div>
+                <h3>בטיחות ופרטיות</h3>
+                <p>איך לשמור על מידע אישי, מהם הגבולות הבטוחים ומה לא משתפים עם AI.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">12</div>
+                <h3>ה-AI לא יחליף אותי</h3>
+                <p>היצירה האמיתית היא השילוב של החשיבה האנושית עם הכלי. הפרומפט הוא ה"חתימה" האישית של כל תלמיד.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">13</div>
+                <h3>מתחילים פרויקט גמר</h3>
+                <p>בחירת נושא, תכנון ראשוני וגיבוש רעיון לפרויקט הסיום של הקורס.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">14</div>
+                <h3>בונים ומעצבים פרויקט מומחים</h3>
+                <p>שלב הביצוע: שימוש בכל הכלים שנלמדו לבניית פרויקט מקצועי ומלוטש.</p>
+            </div>
+            <div class="lesson-card">
+                <div class="lesson-number">15</div>
+                <h3>פרויקט גמר — מציגים כמו מומחים</h3>
+                <p>הצגת הפרויקטים, משוב מהקבוצה וחתימה לקורס. הוכחה של הידע שנרכש.</p>
+            </div>
+            <div class="lesson-card extra-content-card">
+                <h3>+ תוכן נוסף וכלים</h3>
+                <p>משחקים, מחוללים, הבנת מושג הטוקנים והקרדיטים בכלים השונים.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inquiry Form Section -->
+    <section class="inquiry-section" id="inquiry">
+        <div class="inquiry-container">
+            <h2>בקשה למידע על הקורס</h2>
+            <p>מעוניינים להכניס את הקורס לבית הספר שלכם? השאירו פרטים ונחזור אליכם בהקדם.</p>
+            
+            <form id="inquiryForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">שם פרטי *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">שם משפחה *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="schoolName">שם בית הספר *</label>
+                        <input type="text" id="schoolName" name="schoolName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">דוא״ל *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">טלפון</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">הפנייה שלי</label>
+                    <textarea id="message" name="message" placeholder="ספרו לנו על בית הספר ומה מעניין אתכם בקורס..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight: 600; margin-bottom: 1rem;">אני מעוניין/ת ב:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="info" name="interests" value="פרטים נוספים">
+                            <label for="info">פרטים נוספים</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="demo" name="interests" value="עיון בקורס">
+                            <label for="demo">לעיין בקורס</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="form-submit" id="submitBtn">שליחה</button>
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 חטיפי למידה (חנציס דוד ניהול והשקעות בע"מ). כל הזכויות שמורות.</p>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">קורס AI חווייתי לכיתות ה'-ז'</p>
+    </footer>
+
+    <script>
+        // ============================================
+        // GOOGLE SHEETS INTEGRATION
+        // ============================================
+        // החליפו את הכתובת למטה בכתובת ה-Web App של Google Apps Script שלכם
+        // (הוראות מפורטות בהודעה למטה)
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgVW44svC6E-hTTH96aAaHPODBamJje5nM3__Q1B0FY9Y7uWsMWBZpj3V6SJCJM_VU_A/exec';
+        
+        document.getElementById('inquiryForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+            
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                schoolName: document.getElementById('schoolName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value,
+                interests: Array.from(document.querySelectorAll('input[name="interests"]:checked'))
+                    .map(x => x.value).join(', '),
+                timestamp: new Date().toLocaleString('he-IL')
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'שולח...';
+            formMessage.classList.remove('show', 'success', 'error');
+
+            try {
+                if (GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(formData)
+                    });
+                }
+                
+                formMessage.textContent = '✓ תודה על הפנייה! נחזור אליכם בקרוב.';
+                formMessage.classList.add('success', 'show');
+                this.reset();
+                
+                console.log('Form Data Submitted:', formData);
+            } catch (error) {
+                console.error('Error:', error);
+                formMessage.textContent = '⚠ אירעה שגיאה. אנא נסו שוב או צרו קשר ישירות.';
+                formMessage.classList.add('error', 'show');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'שליחה';
+                
+                setTimeout(() => {
+                    formMessage.classList.remove('show');
+                }, 6000);
+            }
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
